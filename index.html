@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Animasi - Permainan Interaktif</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 100%;
+            padding: 30px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .game-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .game-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .game-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .game-section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .game-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .game-title {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .back-button {
+            background-color: #999;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        /* Game 1: Click Game */
+        .click-game {
+            text-align: center;
+        }
+
+        .score {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .clickable-box {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            margin: 30px auto;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            transition: all 0.1s;
+            animation: pulse 1s infinite;
+        }
+
+        .clickable-box:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Game 2: Memory Game */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 400px;
+            margin: 20px auto;
+        }
+
+        .memory-card {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            color: white;
+        }
+
+        .memory-card:hover {
+            transform: scale(1.1);
+        }
+
+        .memory-card.flipped {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        /* Game 3: Color Match */
+        .color-game {
+            text-align: center;
+        }
+
+        .color-box {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            border-radius: 10px;
+            animation: colorChange 3s infinite;
+        }
+
+        @keyframes colorChange {
+            0% { background-color: #f093fb; }
+            25% { background-color: #f5576c; }
+            50% { background-color: #4facfe; }
+            75% { background-color: #00f2fe; }
+            100% { background-color: #f093fb; }
+        }
+
+        .color-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .color-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: bold;
+        }
+
+        .color-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Game 4: Snake Game */
+        .snake-container {
+            text-align: center;
+        }
+
+        #gameCanvas {
+            background-color: #000;
+            border: 2px solid #667eea;
+            margin: 20px auto;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .snake-info {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .game-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .start-btn {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .start-btn:hover {
+            background-color: #45a049;
+        }
+
+        @media (max-width: 600px) {
+            .memory-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .memory-card {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎮 Game Animasi</h1>
+             <p class="subtitle">BY WAHID</p>
+            <p class="subtitle">Koleksi Permainan Interaktif yang Seru</p>
+           
+        </div>
+ 
+
+        <!-- Main Menu -->
+        <div id="mainMenu" class="game-section active">
+            <div class="game-menu">
+                <button class="game-button" onclick="startGame('clickGame')">
+                    🖱️ Click Game<br><small>Klik kotak sebanyak mungkin!</small>
+                </button>
+                <button class="game-button" onclick="startGame('memoryGame')">
+                    🧠 Memory Game<br><small>Temukan pasangan yang sama!</small>
+                </button>
+                <button class="game-button" onclick="startGame('colorGame')">
+                    🎨 Color Match<br><small>Cocokkan warna yang benar!</small>
+                </button>
+                <button class="game-button" onclick="startGame('snakeGame')">
+                    🐍 Snake Game<br><small>Mainkan permainan klasik!</small>
+                </button>
+            </div>
+        </div>
+
+        <!-- Game 1: Click Game -->
+        <div id="clickGame" class="game-section">
+            <button class="back-button" onclick="backToMenu()">← Kembali ke Menu</button>
+            <h2 class="game-title">🖱️ Click Game</h2>
+            <div class="score">Skor: <span id="clickScore">0</span></div>
+            <p>Klik kotak di bawah sebanyak mungkin dalam 10 detik!</p>
+            <div class="clickable-box" id="clickBox" onclick="clickGame()">👆</div>
+            <p id="clickMessage"></p>
+        </div>
+
+        <!-- Game 2: Memory Game -->
+        <div id="memoryGame" class="game-section">
+            <button class="back-button" onclick="backToMenu()">← Kembali ke Menu</button>
+            <h2 class="game-title">🧠 Memory Game</h2>
+            <div class="score">Pasangan Ditemukan: <span id="memoryScore">0</span>/6</div>
+            <div class="memory-grid" id="memoryGrid"></div>
+        </div>
+
+        <!-- Game 3: Color Match -->
+        <div id="colorGame" class="game-section">
+            <button class="back-button" onclick="backToMenu()">← Kembali ke Menu</button>
+            <h2 class="game-title">🎨 Color Match</h2>
+            <p>Pilih warna yang sesuai dengan kotak di atas!</p>
+            <div class="color-box" id="colorBox"></div>
+            <div class="score">Skor: <span id="colorScore">0</span></div>
+            <div class="color-buttons" id="colorButtons"></div>
+        </div>
+
+        <!-- Game 4: Snake Game -->
+        <div id="snakeGame" class="game-section">
+            <button class="back-button" onclick="backToMenu()">← Kembali ke Menu</button>
+            <h2 class="game-title">🐍 Snake Game</h2>
+            <div class="snake-info">
+                <div>Skor: <span id="snakeScore">0</span></div>
+                <div id="snakeStatus">Siap Dimainkan</div>
+            </div>
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+            <div class="game-controls">
+                <button class="start-btn" onclick="startSnakeGame()">Mulai Game</button>
+                <button class="start-btn" onclick="resetSnakeGame()">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        function backToMenu() {
+            document.querySelectorAll('.game-section').forEach(el => el.classList.remove('active'));
+            document.getElementById('mainMenu').classList.add('active');
+        }
+
+        function startGame(gameId) {
+            document.querySelectorAll('.game-section').forEach(el => el.classList.remove('active'));
+            document.getElementById(gameId).classList.add('active');
+
+            if (gameId === 'clickGame') initClickGame();
+            if (gameId === 'memoryGame') initMemoryGame();
+            if (gameId === 'colorGame') initColorGame();
+        }
+
+        // Game 1: Click Game
+        let clickCount = 0;
+        let clickGameActive = false;
+
+        function initClickGame() {
+            clickCount = 0;
+            clickGameActive = true;
+            document.getElementById('clickScore').textContent = '0';
+            document.getElementById('clickMessage').textContent = '';
+
+            setTimeout(() => {
+                clickGameActive = false;
+                document.getElementById('clickMessage').textContent = `⏱️ Waktu habis! Total Skor: ${clickCount}`;
+            }, 10000);
+        }
+
+        function clickGame() {
+            if (clickGameActive) {
+                clickCount++;
+                document.getElementById('clickScore').textContent = clickCount;
+            }
+        }
+
+        // Game 2: Memory Game
+        const emojis = ['🌟', '🎈', '🎨', '🎭', '🎪', '🎯', '🌟', '🎈', '🎨', '🎭', '🎪', '🎯'];
+        let memoryFlipped = [];
+        let memoryMatched = 0;
+
+        function initMemoryGame() {
+            memoryFlipped = [];
+            memoryMatched = 0;
+            document.getElementById('memoryScore').textContent = '0';
+
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+
+            const shuffled = [...emojis].sort(() => Math.random() - 0.5);
+
+            shuffled.forEach((emoji, index) => {
+                const button = document.createElement('button');
+                button.className = 'memory-card';
+                button.textContent = '?';
+                button.dataset.emoji = emoji;
+                button.dataset.index = index;
+                button.onclick = () => flipMemoryCard(button);
+                grid.appendChild(button);
+            });
+        }
+
+        function flipMemoryCard(button) {
+            if (button.classList.contains('flipped') || memoryFlipped.length === 2) return;
+
+            button.classList.add('flipped');
+            button.textContent = button.dataset.emoji;
+            memoryFlipped.push(button);
+
+            if (memoryFlipped.length === 2) {
+                if (memoryFlipped[0].dataset.emoji === memoryFlipped[1].dataset.emoji) {
+                    memoryMatched++;
+                    document.getElementById('memoryScore').textContent = memoryMatched;
+                    memoryFlipped = [];
+                } else {
+                    setTimeout(() => {
+                        memoryFlipped.forEach(btn => {
+                            btn.classList.remove('flipped');
+                            btn.textContent = '?';
+                        });
+                        memoryFlipped = [];
+                    }, 1000);
+                }
+            }
+        }
+
+        // Game 3: Color Match
+        const colors = ['#f093fb', '#f5576c', '#4facfe', '#00f2fe'];
+        let colorScore = 0;
+        let currentColor = '';
+
+        function initColorGame() {
+            colorScore = 0;
+            document.getElementById('colorScore').textContent = '0';
+            generateColorGame();
+        }
+
+        function generateColorGame() {
+            currentColor = colors[Math.floor(Math.random() * colors.length)];
+            document.getElementById('colorBox').style.animationPlayState = 'paused';
+            document.getElementById('colorBox').style.backgroundColor = currentColor;
+
+            const buttons = document.getElementById('colorButtons');
+            buttons.innerHTML = '';
+
+            const shuffled = [...colors].sort(() => Math.random() - 0.5);
+            shuffled.forEach(color => {
+                const btn = document.createElement('button');
+                btn.className = 'color-btn';
+                btn.style.backgroundColor = color;
+                btn.onclick = () => checkColor(color);
+                buttons.appendChild(btn);
+            });
+        }
+
+        function checkColor(color) {
+            if (color === currentColor) {
+                colorScore++;
+                document.getElementById('colorScore').textContent = colorScore;
+                generateColorGame();
+            }
+        }
+
+        // Game 4: Snake Game
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        let snake = [{x: 10, y: 10}];
+        let food = {x: 15, y: 15};
+        let direction = {x: 1, y: 0};
+        let nextDirection = {x: 1, y: 0};
+        let score = 0;
+        let gameRunning = false;
+
+        function startSnakeGame() {
+            if (!gameRunning) {
+                gameRunning = true;
+                document.getElementById('snakeStatus').textContent = 'Game Berjalan...';
+                gameLoop();
+            }
+        }
+
+        function resetSnakeGame() {
+            snake = [{x: 10, y: 10}];
+            food = {x: 15, y: 15};
+            direction = {x: 1, y: 0};
+            nextDirection = {x: 1, y: 0};
+            score = 0;
+            gameRunning = false;
+            document.getElementById('snakeScore').textContent = '0';
+            document.getElementById('snakeStatus').textContent = 'Siap Dimainkan';
+            drawGame();
+        }
+
+        function gameLoop() {
+            if (gameRunning) {
+                direction = nextDirection;
+                const head = {x: snake[0].x + direction.x, y: snake[0].y + direction.y};
+
+                if (head.x < 0 || head.x >= 20 || head.y < 0 || head.y >= 20 || 
+                    snake.some(segment => segment.x === head.x && segment.y === head.y)) {
+                    gameRunning = false;
+                    document.getElementById('snakeStatus').textContent = `Game Over! Skor Akhir: ${score}`;
+                    return;
+                }
+
+                snake.unshift(head);
+
+                if (head.x === food.x && head.y === food.y) {
+                    score++;
+                    document.getElementById('snakeScore').textContent = score;
+                    food = {x: Math.floor(Math.random() * 20), y: Math.floor(Math.random() * 20)};
+                } else {
+                    snake.pop();
+                }
+
+                drawGame();
+                setTimeout(gameLoop, 100);
+            }
+        }
+
+        function drawGame() {
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#00ff00';
+            snake.forEach(segment => {
+                ctx.fillRect(segment.x * 20, segment.y * 20, 18, 18);
+            });
+
+            ctx.fillStyle = '#ff0000';
+            ctx.fillRect(food.x * 20, food.y * 20, 18, 18);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowUp' && direction.y === 0) nextDirection = {x: 0, y: -1};
+            if (e.key === 'ArrowDown' && direction.y === 0) nextDirection = {x: 0, y: 1};
+            if (e.key === 'ArrowLeft' && direction.x === 0) nextDirection = {x: -1, y: 0};
+            if (e.key === 'ArrowRight' && direction.x === 0) nextDirection = {x: 1, y: 0};
+        });
+
+        // Initial draw
+        drawGame();
+    </script>
+</body>
+</html>
